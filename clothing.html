@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clothing</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      margin: 0;
+      padding: 40px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cart-info {
+      background: #007bff;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0px 12px 25px rgba(0,0,0,0.2);
+    }
+    .product-card img {
+      max-width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .product-card h2 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .product-card p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .btn-cart {
+      background: #007bff;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .btn-cart:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Header with cart info -->
+  <header>
+    <h1>🛍 Clothing Store</h1>
+    <div class="cart-info">
+      Cart: <span id="cartCount">0</span> items | Total: $<span id="cartTotal">0</span>
+    </div>
+  </header>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/41yRcphTnIL.jpg" alt="Girls Ethnic Motifs Printed A-Line Kurta With Palazzo & Dupatta Set" />
+      <h2>Girls Ethnic Motifs Printed A-Line Kurta With Palazzo & Dupatta Set</h2>
+      <p>Price: $15</p>
+      <button class="btn-cart" onclick="addToCart('Girls Ethnic Motifs Printed A-Line Kurta With Palazzo & Dupatta Set', 15)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/91fS1Q3947L._SY741_.jpg" alt="PIKHAM Art Silk Saree with Jacquard Blouse | Banarasi Style Weave | Zari Border & Zari Base | Elegant Traditional Saree | Festive | Timeless Indian Attire | ANS_21F" />
+      <h2>PIKHAM Art Silk Saree with Jacquard Blouse | Banarasi Style Weave | Zari Border & Zari Base | Elegant Traditional Saree | Festive | Timeless Indian Attire | ANS_21F</h2>
+      <p>Price: $20</p>
+      <button class="btn-cart" onclick="addToCart('PIKHAM Art Silk Saree with Jacquard Blouse | Banarasi Style Weave | Zari Border & Zari Base | Elegant Traditional Saree | Festive | Timeless Indian Attire | ANS_21F', 20)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51suEsggRLL._SX679_.jpg" alt="ANNI DESIGNER Women's Rayon Blend Solid Straight Kurta with Pant & Dupatta" />
+      <h2>ANNI DESIGNER Women's Rayon Blend Solid Straight Kurta with Pant & Dupatta</h2>
+      <p>Price: $20</p>
+      <button class="btn-cart" onclick="addToCart('ANNI DESIGNER Women\'s Rayon Blend Solid Straight Kurta with Pant & Dupatta', 20)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/81E9U0jxNpL._SX679_.jpg" alt="Men's Popcorn Textured Casual Stylish Shirt Full Sleeve." />
+      <h2>Men's Popcorn Textured Casual Stylish Shirt Full Sleeve.</h2>
+      <p>Price: $30</p>
+      <button class="btn-cart" onclick="addToCart('Men\'s Popcorn Textured Casual Stylish Shirt Full Sleeve.', 30)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/611h3vh3NZL._SX679_.jpg" alt="Mehrang Loose Fit Track Pant for Men | Trouser Pant for Men | Track Pant for Men Loose Fit | Baggy Track Pant for Men | Track Pant Men | Men Stylish Track Pant" />
+      <h2>Mehrang Loose Fit Track Pant for Men | Trouser Pant for Men | Track Pant for Men Loose Fit | Baggy Track Pant for Men | Track Pant Men | Men Stylish Track Pant</h2>
+      <p>Price: $25</p>
+      <button class="btn-cart" onclick="addToCart('Mehrang Loose Fit Track Pant for Men | Trouser Pant for Men | Track Pant for Men Loose Fit | Baggy Track Pant for Men | Track Pant Men | Men Stylish Track Pant', 25)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71gUWqBiTCL._SY741_.jpg" alt="Stylish Ribbed V-Neck Full Sleeve Top for Women – Trendy Western Tops, Casual Office Wear T-Shirt Tops for Girls and Woman" />
+      <h2>Stylish Ribbed V-Neck Full Sleeve Top for Women – Trendy Western Tops, Casual Office Wear T-Shirt Tops for Girls and Woman</h2>
+      <p>Price: $14</p>
+      <button class="btn-cart" onclick="addToCart('Stylish Ribbed V-Neck Full Sleeve Top for Women – Trendy Western Tops, Casual Office Wear T-Shirt Tops for Girls and Woman', 14)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/81Xp8ntkVUL._SY879_.jpg" alt="ComicSense Unisex Anime Oversized Full Sleeve T Shirts for Men and Women, Baka Trio Printed Full Sleeves Anime Tshirt" />
+      <h2>ComicSense Unisex Anime Oversized Full Sleeve T Shirts for Men and Women, Baka Trio Printed Full Sleeves Anime Tshirt</h2>
+      <p>Price: $50</p>
+      <button class="btn-cart" onclick="addToCart('ComicSense Unisex Anime Oversized Full Sleeve T Shirts for Men and Women, Baka Trio Printed Full Sleeves Anime Tshirt', 50)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71BXyZh5-5L._SY879_.jpg" alt="crazymonk Shoyo Hinata Oversized T-Shirt" />
+      <h2>crazymonk Shoyo Hinata Oversized T-Shirt</h2>
+      <p>Price: $13</p>
+      <button class="btn-cart" onclick="addToCart('crazymonk Shoyo Hinata Oversized T-Shirt', 13)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71FguaBvdVL._SY879_.jpg" alt="FADDY NATIVE Unisex Anime Joggers for Men & Women, Shadowkage Printed Anime Baggy Fit Track Pants" />
+      <h2>FADDY NATIVE Unisex Anime Joggers for Men & Women, Shadowkage Printed Anime Baggy Fit Track Pants</h2>
+      <p>Price: $55</p>
+      <button class="btn-cart" onclick="addToCart('FADDY NATIVE Unisex Anime Joggers for Men & Women, Shadowkage Printed Anime Baggy Fit Track Pants', 55)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51b7EP6yfiL._SY879_.jpg" alt="Leriya Fashion Women's Regular Fit High Rise Trouser | Cargo Style Trousar Track Pants | Hight Waist" />
+      <h2>Leriya Fashion Women's Regular Fit High Rise Trouser | Cargo Style Trousar Track Pants | Hight Waist</h2>
+      <p>Price: $60</p>
+      <button class="btn-cart" onclick="addToCart('Leriya Fashion Women\'s Regular Fit High Rise Trouser | Cargo Style Trousar Track Pants | Hight Waist', 60)">🛒 Add to Cart</button>
+    </div>
+  </div>
+
+  <script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: name, price: Number(price) });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartInfo(); // ✅ update immediately
+    }
+
+    function updateCartInfo() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let total = 0;
+      cart.forEach(item => total += Number(item.price));
+      document.getElementById("cartCount").innerText = cart.length;
+      document.getElementById("cartTotal").innerText = total.toFixed(2);
+    }
+
+    // ✅ Load cart info when page loads
+    updateCartInfo();
+  </script>
+</body>
+</html>
