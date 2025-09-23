@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Home Decorative</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+      margin: 0;
+      padding: 40px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .cart-info {
+      background: #007bff;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 30px;
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 30px;
+      box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0px 12px 25px rgba(0,0,0,0.2);
+    }
+    .product-card img {
+      max-width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .product-card h2 {
+      margin: 10px 0;
+      color: #333;
+    }
+    .product-card p {
+      font-size: 18px;
+      color: #666;
+      margin-bottom: 20px;
+    }
+    .btn-cart {
+      background: #007bff;
+      color: #fff;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+    .btn-cart:hover {
+      background: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <!-- ✅ Header with cart info -->
+  <header>
+    <h1>🛍 Decorative Store</h1>
+    <div class="cart-info">
+      Cart: <span id="cartCount">0</span> items | Total: $<span id="cartTotal">0</span>
+    </div>
+  </header>
+
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/41oJP1FtvjL._SX300_SY300_QL70_FMwebp_.jpg" alt="amazon basics Striking Dotted Panther Sculpture | A Fierce Mix of Style & Artistry | Elevate Your Space with Modern Elegance – Pack of 1, Dotted Black" />
+      <h2>Amazon basics Striking Dotted Panther Sculpture | A Fierce Mix of Style & Artistry | Elevate Your Space with Modern Elegance – Pack of 1, Dotted Black</h2>
+      <p>Price: $8</p>
+      <button class="btn-cart" onclick="addToCart('amazon basics Striking Dotted Panther Sculpture | A Fierce Mix of Style & Artistry | Elevate Your Space with Modern Elegance – Pack of 1, Dotted Black', 8)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/519fMEyD9nL._SX300_SY300_QL70_FMwebp_.jpg" alt="amazon basics Adorable Trio of Monk Statues | A Symbol of Serenity & Wisdom | Brings Peace & Charm to Any Setting – Pack of 3, Multicolor" />
+      <h2>Amazon basics Adorable Trio of Monk Statues | A Symbol of Serenity & Wisdom | Brings Peace & Charm to Any Setting – Pack of 3, Multicolor</h2>
+      <p>Price: $13</p>
+      <button class="btn-cart" onclick="addToCart('amazon basics Adorable Trio of Monk Statues | A Symbol of Serenity & Wisdom | Brings Peace & Charm to Any Setting – Pack of 3, Multicolor', 13)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/510rypGinML._SX300_SY300_QL70_FMwebp_.jpg" alt="Webelkart Premium Wooden Key Holder for Home/Office Decor/Key Hanger for Wall Decor,Decorative Item for Home (Cute Krishna)" />
+      <h2>Webelkart Premium Wooden Key Holder for Home/Office Decor/Key Hanger for Wall Decor,Decorative Item for Home (Cute Krishna)</h2>
+      <p>Price: $5</p>
+      <button class="btn-cart" onclick="addToCart('Webelkart Premium Wooden Key Holder for Home/Office Decor/Key Hanger for Wall Decor,Decorative Item for Home (Cute Krishna)', 5)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51eoKWxpEQL._AC_UL480_FMwebp_QL65_.jpg" alt="UHUD CRAFTS Beautiful Antique Wooden Fold-able Side Table/End Table/Plant Stand/Stool Living Room Kids Play Furniture Table Round Shape" />
+      <h2>UHUD CRAFTS Beautiful Antique Wooden Fold-able Side Table/End Table/Plant Stand/Stool Living Room Kids Play Furniture Table Round Shape</h2>
+      <p>Price: $5</p>
+      <button class="btn-cart" onclick="addToCart('UHUD CRAFTS Beautiful Antique Wooden Fold-able Side Table/End Table/Plant Stand/Stool Living Room Kids Play Furniture Table Round Shape', 5)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/617+MY8hp+L._SY300_SX300_.jpg" alt="Desidiya Acrylic Romantic Ocean Wave Night Light Projector Lamp, 3D Water Wave Effect Crystal Table Lamp with Remote Control (Battery Not Included), LED Projection for Bedroom Decor, Cube" />
+      <h2>Desidiya Acrylic Romantic Ocean Wave Night Light Projector Lamp, 3D Water Wave Effect Crystal Table Lamp with Remote Control (Battery Not Included), LED Projection for Bedroom Decor, Cube</h2>
+      <p>Price: $4</p>
+      <button class="btn-cart" onclick="addToCart('Desidiya Acrylic Romantic Ocean Wave Night Light Projector Lamp, 3D Water Wave Effect Crystal Table Lamp with Remote Control (Battery Not Included), LED Projection for Bedroom Decor, Cube', 4)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/41yWOwqyLYL._SX300_SY300_QL70_FMwebp_.jpg" alt="Street27® Resin Astronaut Spaceman Statue Ornament Home Office Desktop Figurine Decors Set of 3 - Golden (Golden)" />
+      <h2>Street27® Resin Astronaut Spaceman Statue Ornament Home Office Desktop Figurine Decors Set of 3 - Golden (Golden)</h2>
+      <p>Price: $7</p>
+      <button class="btn-cart" onclick="addToCart('Street27® Resin Astronaut Spaceman Statue Ornament Home Office Desktop Figurine Decors Set of 3 - Golden (Golden)', 7)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/41RWBA7rq9L._SX300_SY300_QL70_FMwebp_.jpg" alt="JaipurCrafts Premium Sparkle Square Gramophone Showpiece - 23 cm (Brass, Brown, Gold) (Black, Gold) (Black, Gold)" />
+      <h2>JaipurCrafts Premium Sparkle Square Gramophone Showpiece - 23 cm (Brass, Brown, Gold) (Black, Gold) (Black, Gold)</h2>
+      <p>Price: $5</p>
+      <button class="btn-cart" onclick="addToCart('JaipurCrafts Premium Sparkle Square Gramophone Showpiece - 23 cm (Brass, Brown, Gold) (Black, Gold) (Black, Gold)', 5)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51X1hpVId-L._SY445_SX342_QL70_FMwebp_.jpg" alt="Artvibes Decorative Modern Wooden Wall Hanging Decoration for Home | Office | Living Room | Bedroom | Wall Accents | Stylish MDF Wood Wall Artwork Item | Quotes Decor Item (WPS_222N) Pack of 13 Pieces" />
+      <h2>Artvibes Decorative Modern Wooden Wall Hanging Decoration for Home | Office | Living Room | Bedroom | Wall Accents | Stylish MDF Wood Wall Artwork Item | Quotes Decor Item (WPS_222N) Pack of 13 Pieces</h2>
+      <p>Price: $9</p>
+      <button class="btn-cart" onclick="addToCart('Artvibes Decorative Modern Wooden Wall Hanging Decoration for Home | Office | Living Room | Bedroom | Wall Accents | Stylish MDF Wood Wall Artwork Item | Quotes Decor Item (WPS_222N) Pack of 13 Pieces', 9)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/51Yb++IuWnL._SY300_SX300_.jpg" alt="Woodsify 3D Wooden World Map Wall Decor Office Wall Decoration Items, Corporate Gift, Office Wall Decor, Living Room Wall Decoration, Travel Map Diwali Gift, Home Decor- Medium 43x24" />
+      <h2>Woodsify 3D Wooden World Map Wall Decor Office Wall Decoration Items, Corporate Gift, Office Wall Decor, Living Room Wall Decoration, Travel Map Diwali Gift, Home Decor- Medium 43"*24"</h2>
+      <p>Price: $69</p>
+      <button class="btn-cart" onclick="addToCart('Woodsify 3D Wooden World Map Wall Decor Office Wall Decoration Items, Corporate Gift, Office Wall Decor, Living Room Wall Decoration, Travel Map Diwali Gift, Home Decor- Medium 43x24', 69)">🛒 Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://m.media-amazon.com/images/I/71Hs6MixQmL._SL1500_.jpg" alt="TNT THE NEXT TREND Self Adhesive Metal Corner Shelf for Bathroom | No Damage, Drill Free Installation Bathroom Accessories Holder" />
+      <h2>TNT THE NEXT TREND Self Adhesive Metal Corner Shelf for Bathroom | No Damage, Drill Free Installation Bathroom Accessories Holder</h2>
+      <p>Price: $13</p>
+      <button class="btn-cart" onclick="addToCart('TNT THE NEXT TREND Self Adhesive Metal Corner Shelf for Bathroom | No Damage, Drill Free Installation Bathroom Accessories Holder', 13)">🛒 Add to Cart</button>
+    </div>
+
+    <!-- More products here -->
+  </div>
+
+  <script>
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name: name, price: Number(price) });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartInfo(); // ✅ update immediately
+    }
+
+    function updateCartInfo() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      let total = 0;
+      cart.forEach(item => total += Number(item.price));
+      document.getElementById("cartCount").innerText = cart.length;
+      document.getElementById("cartTotal").innerText = total.toFixed(2);
+    }
+
+    // ✅ Load cart info when page loads
+    updateCartInfo();
+  </script>
+</body>
+</html>
